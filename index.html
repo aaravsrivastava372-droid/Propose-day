@@ -1,17 +1,17 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Question For You ❤️</title>
+<title>For Someone Special ❤️</title>
 
 <style>
     body{
         margin:0;
         padding:0;
-        background:black;
-        color:white;
-        font-family: 'Poppins', sans-serif;
+        background:white;
+        font-family:'Poppins', sans-serif;
         overflow:hidden;
         text-align:center;
     }
@@ -28,12 +28,18 @@
     }
 
     h1{
-        font-size:40px;
+        font-size:38px;
+        color:#ff4da6;
         margin-bottom:20px;
     }
 
+    p{
+        color:#444;
+        font-size:18px;
+    }
+
     button{
-        padding:15px 30px;
+        padding:14px 28px;
         font-size:18px;
         border:none;
         border-radius:30px;
@@ -45,11 +51,12 @@
     .pink{
         background:#ff4da6;
         color:white;
+        box-shadow:0 4px 15px rgba(255,77,166,0.4);
     }
 
     .pink:hover{
-        background:#ff1a8c;
         transform:scale(1.1);
+        background:#ff1a8c;
     }
 
     .hidden{
@@ -58,27 +65,25 @@
     }
 
     #noBtn{
-        background:#444;
-        color:white;
+        background:#ddd;
         position:relative;
     }
 
-    #final{
-        font-size:30px;
-        display:none;
-        animation:fadeIn 2s;
-    }
-
-    @keyframes fadeIn{
-        from{opacity:0;}
-        to{opacity:1;}
+    #gallery img{
+        width:220px;
+        height:220px;
+        object-fit:cover;
+        border-radius:20px;
+        margin:10px;
+        box-shadow:0 4px 20px rgba(0,0,0,0.15);
     }
 
     .heart{
         position:absolute;
-        color:#ff4da6;
+        color:pink;
         font-size:20px;
-        animation:float 5s linear infinite;
+        animation:float 6s linear infinite;
+        opacity:0.7;
     }
 
     @keyframes float{
@@ -93,61 +98,104 @@
     }
 
 </style>
+
 </head>
 
 <body>
 
+<!-- MUSIC -->
+
+<audio id="music" src="chest-pain.mp3" loop></audio>
+
 <!-- SCREEN 1 -->
+
 <div class="screen" id="screen1">
-    <h1>Hey you... 💌</h1>
-    <button class="pink" onclick="nextScreen()">Click me</button>
+    <h1>Hey you 💌</h1>
+    <button class="pink" onclick="start()">Click here</button>
 </div>
 
 <!-- SCREEN 2 -->
+
 <div class="screen hidden" id="screen2">
-    <h1>I have something to tell you...</h1>
-    <button class="pink" onclick="nextScreen2()">Continue</button>
+    <h1>I made something for you...</h1>
+    <button class="pink" onclick="showMemories()">Continue ❤️</button>
 </div>
 
-<!-- SCREEN 3 -->
-<div class="screen hidden" id="screen3">
-    <h1>I really really like you ❤️</h1>
-    <button class="pink" onclick="nextScreen3()">One more thing...</button>
-</div>
+<!-- IMAGE GALLERY -->
 
-<!-- PROPOSAL SCREEN -->
-<div class="screen hidden" id="proposal">
-    <h1>Will you be mine? 🥺</h1>
+<div class="screen hidden" id="gallery">
+    <h1>Our Memories 📸</h1>
     <div>
-        <button class="pink" onclick="yesClicked()">YES 💖</button>
-        <button id="noBtn" onmouseover="moveNo()">NO 😤</button>
+        <img src="img1.jpg">
+        <img src="img2.jpg">
+        <img src="img3.jpg">
+    </div>
+    <button class="pink" onclick="proposal()">One last thing...</button>
+</div>
+
+<!-- PROPOSAL -->
+
+<div class="screen hidden" id="proposal">
+    <h1>I really like you 🥺</h1>
+    <h1>Will you be mine?</h1>
+    <div>
+        <button class="pink" onclick="yes()">YES 💖</button>
+        <button id="noBtn" onmouseover="moveNo()">NO 😭</button>
     </div>
 </div>
 
 <!-- FINAL -->
-<div class="screen" id="final">
+
+<div class="screen hidden" id="final">
     <h1>YAYYYYY 💕</h1>
     <p>You just made me the happiest person alive.</p>
     <p>Now send me a screenshot 😌</p>
 </div>
 
 <script>
-function nextScreen(){
+
+let music = document.getElementById("music");
+
+function start(){
+    music.play().catch(()=>{});
     document.getElementById("screen1").classList.add("hidden");
     document.getElementById("screen2").classList.remove("hidden");
 }
 
-function nextScreen2(){
+function showMemories(){
     document.getElementById("screen2").classList.add("hidden");
-    document.getElementById("screen3").classList.remove("hidden");
+    document.getElementById("gallery").classList.remove("hidden");
 }
 
-function nextScreen3(){
-    document.getElementById("screen3").classList.add("hidden");
+function proposal(){
+    document.getElementById("gallery").classList.add("hidden");
     document.getElementById("proposal").classList.remove("hidden");
 }
 
-function yesClicked(){
-    document.getElementById("proposal").style.display="none";
-    document.getElementById("final").styl
-  
+function yes(){
+    document.getElementById("proposal").classList.add("hidden");
+    document.getElementById("final").classList.remove("hidden");
+}
+
+function moveNo(){
+    let btn=document.getElementById("noBtn");
+    let x=Math.random()*300-150;
+    let y=Math.random()*200-100;
+    btn.style.transform=`translate(${x}px, ${y}px)`;
+}
+
+/* Floating hearts */
+setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="💗";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+10)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},300);
+
+</script>
+
+</body>
+</html>
