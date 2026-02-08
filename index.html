@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Question For You ❤️</title>
+
+<style>
+    body{
+        margin:0;
+        padding:0;
+        background:black;
+        color:white;
+        font-family: 'Poppins', sans-serif;
+        overflow:hidden;
+        text-align:center;
+    }
+
+    .screen{
+        position:absolute;
+        width:100%;
+        height:100%;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        transition:0.8s;
+    }
+
+    h1{
+        font-size:40px;
+        margin-bottom:20px;
+    }
+
+    button{
+        padding:15px 30px;
+        font-size:18px;
+        border:none;
+        border-radius:30px;
+        cursor:pointer;
+        margin:10px;
+        transition:0.3s;
+    }
+
+    .pink{
+        background:#ff4da6;
+        color:white;
+    }
+
+    .pink:hover{
+        background:#ff1a8c;
+        transform:scale(1.1);
+    }
+
+    .hidden{
+        opacity:0;
+        pointer-events:none;
+    }
+
+    #noBtn{
+        background:#444;
+        color:white;
+        position:relative;
+    }
+
+    #final{
+        font-size:30px;
+        display:none;
+        animation:fadeIn 2s;
+    }
+
+    @keyframes fadeIn{
+        from{opacity:0;}
+        to{opacity:1;}
+    }
+
+    .heart{
+        position:absolute;
+        color:#ff4da6;
+        font-size:20px;
+        animation:float 5s linear infinite;
+    }
+
+    @keyframes float{
+        from{
+            transform:translateY(100vh);
+            opacity:1;
+        }
+        to{
+            transform:translateY(-10vh);
+            opacity:0;
+        }
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="screen" id="screen1">
+    <h1>Hey you... 💌</h1>
+    <button class="pink" onclick="nextScreen()">Click me</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen hidden" id="screen2">
+    <h1>I have something to tell you...</h1>
+    <button class="pink" onclick="nextScreen2()">Continue</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen hidden" id="screen3">
+    <h1>I really really like you ❤️</h1>
+    <button class="pink" onclick="nextScreen3()">One more thing...</button>
+</div>
+
+<!-- PROPOSAL SCREEN -->
+<div class="screen hidden" id="proposal">
+    <h1>Will you be mine? 🥺</h1>
+    <div>
+        <button class="pink" onclick="yesClicked()">YES 💖</button>
+        <button id="noBtn" onmouseover="moveNo()">NO 😤</button>
+    </div>
+</div>
+
+<!-- FINAL -->
+<div class="screen" id="final">
+    <h1>YAYYYYY 💕</h1>
+    <p>You just made me the happiest person alive.</p>
+    <p>Now send me a screenshot 😌</p>
+</div>
+
+<script>
+function nextScreen(){
+    document.getElementById("screen1").classList.add("hidden");
+    document.getElementById("screen2").classList.remove("hidden");
+}
+
+function nextScreen2(){
+    document.getElementById("screen2").classList.add("hidden");
+    document.getElementById("screen3").classList.remove("hidden");
+}
+
+function nextScreen3(){
+    document.getElementById("screen3").classList.add("hidden");
+    document.getElementById("proposal").classList.remove("hidden");
+}
+
+function yesClicked(){
+    document.getElementById("proposal").style.display="none";
+    document.getElementById("final").styl
+  
